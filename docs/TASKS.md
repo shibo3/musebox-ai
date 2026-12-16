@@ -18,7 +18,7 @@ Phase 0 → Phase 1 (foundation)
 - [x] Project master V1.0
 - [x] Dev environment check (Node 24, pnpm 12, Git 2.43)
 - [x] GitHub repository created (public, main, README init)
-- [x] Next.js + TypeScript + Tailwind + ESLint scaffold (App Router, src dir, @/* alias)
+- [x] Next.js + TypeScript + Tailwind + ESLint scaffold (App Router, src dir, @/* alias), lint + build pass, pushed to GitHub main
 
 ## Next (Phase 1)
 
@@ -40,4 +40,4 @@ Phase 0 → Phase 1 (foundation)
 ## Blockers / notes
 
 - GitHub API cannot create repos under current authorization (403); repo was created via browser.
-- Pushing code via connector requires the repo to be selected in the Muse GitHub App installation.
+- Repo selected in the Muse GitHub App installation on 2026-12-17; connector pushes work.
