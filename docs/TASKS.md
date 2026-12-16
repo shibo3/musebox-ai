@@ -1,0 +1,43 @@
+# TASKS — MUSEBOX AI
+
+Updated: 2026-12-17
+
+## Current phase
+
+Phase 0 → Phase 1 (foundation)
+
+## Decisions
+
+- [x] Name MUSEBOX AI is provisional; check name/domain/trademark before commercial launch
+- [x] Overseas-first market; mainland filing/compliance deferred (zh UI only for now)
+- [x] Public GitHub repo `shibo3/musebox-ai` (portfolio value; secrets stay in env vars)
+- [x] Initial budget 0; no paid AI APIs, no real payments yet
+
+## Done
+
+- [x] Project master V1.0
+- [x] Dev environment check (Node 24, pnpm 12, Git 2.43)
+- [x] GitHub repository created (public, main, README init)
+- [x] Next.js + TypeScript + Tailwind + ESLint scaffold (App Router, src dir, @/* alias)
+
+## Next (Phase 1)
+
+- [ ] Design system basics (colors, typography, layout shell)
+- [ ] Global navbar + footer
+- [ ] Homepage
+- [ ] Models page (static data)
+- [ ] zh-CN / en i18n routing (next-intl)
+- [ ] Deploy preview on Vercel
+
+## Later
+
+- Phase 2: Image/Video studio UI with mock generation
+- Phase 3: Supabase auth + database
+- Phase 4: First real image model via provider adapter
+- Phase 5: Credits ledger, orders, payments (merchant-of-record for overseas)
+- Phase 6: Launch, SEO, security review
+
+## Blockers / notes
+
+- GitHub API cannot create repos under current authorization (403); repo was created via browser.
+- Pushing code via connector requires the repo to be selected in the Muse GitHub App installation.
