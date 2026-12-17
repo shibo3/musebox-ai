@@ -19,10 +19,10 @@ Phase 0 → Phase 1 (foundation)
 - [x] Dev environment check (Node 24, pnpm 12, Git 2.43)
 - [x] GitHub repository created (public, main, README init)
 - [x] Next.js + TypeScript + Tailwind + ESLint scaffold (App Router, src dir, @/* alias), lint + build pass, pushed to GitHub main
+- [x] Design system basics (semantic color tokens light/dark via OS preference, Geist + CJK fallback typography, radius scale, `container-page` layout shell, `Button` primitive + `cn` helper, placeholder homepage exercising the tokens), lint + build pass
 
 ## Next (Phase 1)
 
-- [ ] Design system basics (colors, typography, layout shell)
 - [ ] Global navbar + footer
 - [ ] Homepage
 - [ ] Models page (static data)
