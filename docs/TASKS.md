@@ -20,11 +20,12 @@ Phase 0 → Phase 1 (foundation)
 - [x] GitHub repository created (public, main, README init)
 - [x] Next.js + TypeScript + Tailwind + ESLint scaffold (App Router, src dir, @/* alias), lint + build pass, pushed to GitHub main
 - [x] Design system basics (semantic color tokens light/dark via OS preference, Geist + CJK fallback typography, radius scale, `container-page` layout shell, `Button` primitive + `cn` helper, placeholder homepage exercising the tokens), lint + build pass
+- [x] Design direction reset (2026-12-17, owner request: avoid generic "AI template" look): monochrome tokens + one signal orange, hairline borders, mono micro-labels; references fal.ai / Replicate / Linear; no gradients, glow, or emoji icons
+- [x] Global navbar + footer (sticky header, mobile menu, footer columns, honest "in development" status)
+- [x] Homepage (statement hero, static studio preview panel, model index table from `src/data/models.ts` with planned status, how-it-works), lint + build pass
 
 ## Next (Phase 1)
 
-- [ ] Global navbar + footer
-- [ ] Homepage
 - [ ] Models page (static data)
 - [ ] zh-CN / en i18n routing (next-intl)
 - [ ] Deploy preview on Vercel

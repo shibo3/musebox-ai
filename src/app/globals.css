@@ -2,45 +2,48 @@
 
 /*
  * MUSEBOX AI design tokens.
- * Components use semantic colors only (bg-background, text-muted-foreground,
- * bg-primary, border-border, ...); raw palette values live here so a future
- * rebrand touches this file alone. Dark follows the OS preference for now;
- * a manual theme toggle can later switch these variables under a class.
+ *
+ * Direction: monochrome + one signal color, hairline borders, mono
+ * micro-labels. Reference points are real product sites (fal.ai,
+ * Replicate, Linear) rather than template galleries: no purple/pink
+ * gradients, no glow blobs, no gradient text. Components use semantic
+ * colors only; raw values live here so a rebrand touches this file alone.
+ * Dark follows the OS preference for now.
  */
 :root {
-  --background: #fafafa;
-  --foreground: #18181b;
+  --background: #fbfbfa;
+  --foreground: #161615;
   --surface: #ffffff;
-  --surface-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #5f5f6b;
-  --border: #e4e4e7;
-  --primary: #6d28d9;
-  --primary-hover: #5b21b6;
-  --primary-foreground: #ffffff;
-  --accent: #db2777;
+  --surface-foreground: #161615;
+  --muted: #f1f1ef;
+  --muted-foreground: #6b6b66;
+  --border: #e3e3df;
+  --primary: #161615;
+  --primary-hover: #2e2e2c;
+  --primary-foreground: #fbfbfa;
+  --accent: #e04e12;
   --accent-foreground: #ffffff;
-  --ring: #8b5cf6;
-  --destructive: #dc2626;
+  --ring: #161615;
+  --destructive: #c62f2f;
   --destructive-foreground: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #09090f;
-    --foreground: #f4f4f5;
-    --surface: #12121c;
-    --surface-foreground: #f4f4f5;
-    --muted: #1b1b28;
-    --muted-foreground: #a1a1b3;
-    --border: #262636;
-    --primary: #8b5cf6;
-    --primary-hover: #a78bfa;
-    --primary-foreground: #ffffff;
-    --accent: #f472b6;
-    --accent-foreground: #1c0a14;
-    --ring: #a78bfa;
-    --destructive: #ef4444;
+    --background: #0e0e0d;
+    --foreground: #f2f2f0;
+    --surface: #161615;
+    --surface-foreground: #f2f2f0;
+    --muted: #1d1d1b;
+    --muted-foreground: #9c9c96;
+    --border: #262624;
+    --primary: #f2f2f0;
+    --primary-hover: #d8d8d3;
+    --primary-foreground: #0e0e0d;
+    --accent: #ff6a33;
+    --accent-foreground: #1a0c05;
+    --ring: #f2f2f0;
+    --destructive: #e5534b;
     --destructive-foreground: #ffffff;
   }
 }
@@ -93,8 +96,8 @@ body {
 }
 
 ::selection {
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: var(--foreground);
+  color: var(--background);
 }
 
 :focus-visible {
