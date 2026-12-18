@@ -137,7 +137,7 @@ export default function Home() {
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link
-            href="#models"
+            href="/models"
             className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
           >
             Browse the catalogue

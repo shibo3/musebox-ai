@@ -1,6 +1,6 @@
 # TASKS — MUSEBOX AI
 
-Updated: 2026-12-17
+Updated: 2026-12-18
 
 ## Current phase
 
@@ -23,12 +23,12 @@ Phase 0 → Phase 1 (foundation)
 - [x] Design direction reset (2026-12-17, owner request: avoid generic "AI template" look): monochrome tokens + one signal orange, hairline borders, mono micro-labels; references fal.ai / Replicate / Linear; no gradients, glow, or emoji icons
 - [x] Global navbar + footer (sticky header, mobile menu, footer columns, honest "in development" status)
 - [x] Homepage (statement hero, static studio preview panel, model index table from `src/data/models.ts` with planned status, how-it-works), lint + build pass
+- [x] Models page (`/models`, static catalogue cards from `src/data/models.ts`, shareable `?kind=image|video` filter, planned status shown as-is; header/footer/homepage links point to it), lint + build pass
 
 ## Next (Phase 1)
 
-- [ ] Models page (static data)
 - [ ] zh-CN / en i18n routing (next-intl)
-- [ ] Deploy preview on Vercel
+- [ ] Deploy preview on Vercel (needs owner's one-time Vercel authorization)
 
 ## Later
 

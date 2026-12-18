@@ -8,7 +8,7 @@ const columns: Array<{
   {
     heading: "Product",
     links: [
-      { label: "Models", href: "/#models" },
+      { label: "Models", href: "/models" },
       { label: "Studio", href: "/#studio" },
       { label: "How it works", href: "/#how" },
     ],
@@ -16,8 +16,8 @@ const columns: Array<{
   {
     heading: "Catalogue",
     links: [
-      { label: "Image models", href: "/#models" },
-      { label: "Video models", href: "/#models" },
+      { label: "Image models", href: "/models?kind=image" },
+      { label: "Video models", href: "/models?kind=video" },
     ],
   },
   {
