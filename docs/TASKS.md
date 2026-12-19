@@ -30,6 +30,8 @@ Phase 2 (studio UI, mock generation) — Phase 1 done except Vercel preview
 
 - [x] Deploy preview on Cloudflare Workers (owner decision 2026-12-20: Vercel dropped after SMS/GitHub signup failed; OpenNext adapter, git-connected builds from main, https://musebox-ai.junjiezhang388.workers.dev; Cache Components disabled — they hang in the Workers runtime)
 - [x] Phase 2 start: image studio page (`/studio`, model picker, prompt, aspect/outputs/seed, mock generation with labelled placeholders, session history), lint + build pass
+- [x] Generator-first homepage (2026-12-20, owner approved structure borrowed from reference site museaigen.com, all copy/models/design our own; image/video tabs, reference uploads, credits price, recent tasks/creations, gallery directions; cd8dd57, live on Cloudflare)
+- [ ] Pricing + FAQ + prompts pages, nav aligned to reference structure (Models / Prompts / Pricing / FAQ)
 - [ ] Phase 2: video studio UI with mock generation
 - Phase 3: Supabase auth + database
 - Phase 4: First real image model via provider adapter
