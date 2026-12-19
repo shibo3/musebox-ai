@@ -28,7 +28,7 @@ Phase 2 (studio UI, mock generation) — Phase 1 done except Vercel preview
 
 ## Next
 
-- [ ] Deploy preview on Vercel (needs owner's one-time Vercel authorization)
+- [ ] Deploy preview on Cloudflare Workers (owner decision 2026-12-20: Vercel SMS/GitHub signup failed for his China number, dropped Vercel; OpenNext adapter + wrangler config ready, needs owner to connect the GitHub repo in Cloudflare dashboard for git-based builds)
 - [x] Phase 2 start: image studio page (`/studio`, model picker, prompt, aspect/outputs/seed, mock generation with labelled placeholders, session history), lint + build pass
 - [ ] Phase 2: video studio UI with mock generation
 - Phase 3: Supabase auth + database
