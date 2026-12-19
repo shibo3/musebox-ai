@@ -5,8 +5,8 @@ import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components hang in the Workers runtime (OpenNext/Cloudflare);
+  // keep them off until upstream support lands.
   turbopack: {
     rules: {
       "*.css": {
