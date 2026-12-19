@@ -12,16 +12,27 @@ export function SiteFooter() {
     {
       heading: t("product"),
       links: [
-        { label: t("models"), href: "/models" },
-        { label: t("studio"), href: "/studio" },
-        { label: t("howItWorks"), href: "/#how" },
+        { label: t("image"), href: "/studio" },
+        { label: t("video"), href: "/studio" },
+        { label: t("gallery"), href: "/prompts" },
+        { label: t("pricing"), href: "/pricing" },
+        { label: t("apiDocs"), href: "/api" },
+        { label: t("faq"), href: "/faq" },
       ],
     },
     {
       heading: t("catalogue"),
       links: [
+        { label: t("models"), href: "/models" },
         { label: t("imageModels"), href: "/models?kind=image" },
         { label: t("videoModels"), href: "/models?kind=video" },
+      ],
+    },
+    {
+      heading: t("legal"),
+      links: [
+        { label: t("terms"), href: "/terms" },
+        { label: t("privacy"), href: "/privacy" },
       ],
     },
     {
@@ -43,7 +54,7 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t border-border">
-      <div className="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+      <div className="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div>
           <p className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight">
             <LogoMark />

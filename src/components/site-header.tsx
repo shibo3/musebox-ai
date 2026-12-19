@@ -59,10 +59,12 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   const navItems = [
+    { label: t("home"), href: "/" },
     { label: t("models"), href: "/models" },
-    { label: t("image"), href: "/studio" },
-    { label: t("video"), href: "/models?kind=video" },
-    { label: t("howItWorks"), href: "/#how" },
+    { label: t("prompts"), href: "/prompts" },
+    { label: t("pricing"), href: "/pricing" },
+    { label: t("api"), href: "/api" },
+    { label: t("faq"), href: "/faq" },
   ];
 
   return (
@@ -101,13 +103,18 @@ export function SiteHeader() {
           >
             GitHub
           </a>
-          <span
-            aria-disabled
-            title={t("startCreatingTitle")}
-            className="hidden h-8 cursor-not-allowed items-center rounded-md bg-primary px-3.5 text-sm font-medium text-primary-foreground opacity-60 sm:inline-flex"
+          <Link
+            href="/login"
+            className="hidden h-8 items-center rounded-md px-3 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline-flex"
           >
-            {t("startCreating")}
-          </span>
+            {t("login")}
+          </Link>
+          <Link
+            href="/signup"
+            className="hidden h-8 items-center rounded-md bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover sm:inline-flex"
+          >
+            {t("signup")}
+          </Link>
           <button
             type="button"
             aria-expanded={open}
