@@ -13,7 +13,7 @@ export function SiteFooter() {
       heading: t("product"),
       links: [
         { label: t("models"), href: "/models" },
-        { label: t("studio"), href: "/#studio" },
+        { label: t("studio"), href: "/studio" },
         { label: t("howItWorks"), href: "/#how" },
       ],
     },

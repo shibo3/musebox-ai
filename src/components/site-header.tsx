@@ -60,7 +60,7 @@ export function SiteHeader() {
 
   const navItems = [
     { label: t("models"), href: "/models" },
-    { label: t("image"), href: "/models?kind=image" },
+    { label: t("image"), href: "/studio" },
     { label: t("video"), href: "/models?kind=video" },
     { label: t("howItWorks"), href: "/#how" },
   ];

@@ -65,7 +65,9 @@
     "description": "MUSEBOX AI brings leading AI image and video generation models together in one simple workspace.",
     "modelsDescription": "The image and video models MUSEBOX AI plans to aggregate first, with provider and status shown as-is.",
     "modelsTitle": "Models",
-    "title": "MUSEBOX AI — AI image & video models in one place"
+    "title": "MUSEBOX AI — AI image & video models in one place",
+    "studioTitle": "Studio",
+    "studioDescription": "Mock generation: no model is connected yet (Phase 4). The interface, parameters and flow are real; the outputs are placeholders."
   },
   "ModelNotes": {
     "flux-1-pro": "Text to image, up to 2K",
@@ -93,5 +95,26 @@
     "planned": "planned",
     "showing": "showing {visible} of {total}",
     "title": "Models"
+  },
+  "Studio": {
+    "title": "Studio",
+    "eyebrow": "Image studio — mock generation",
+    "headline": "Image studio",
+    "mockNote": "Mock generation: no model is connected yet (Phase 4). The interface, parameters and flow are real; the outputs are placeholders.",
+    "model": "Model",
+    "prompt": "Prompt",
+    "promptPlaceholder": "Describe the image…",
+    "aspect": "Aspect ratio",
+    "outputs": "Outputs",
+    "seed": "Seed",
+    "seedRandom": "random",
+    "generate": "Generate",
+    "generating": "Generating…",
+    "emptyTitle": "No outputs yet",
+    "emptyBody": "Write a prompt and press Generate. Mock results will appear here with their parameters.",
+    "history": "History",
+    "historyEmpty": "Nothing generated in this session yet.",
+    "planned": "planned",
+    "mockBadge": "mock"
   }
 }

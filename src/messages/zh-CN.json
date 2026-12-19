@@ -65,7 +65,9 @@
     "description": "MUSEBOX AI 把主流 AI 图片与视频生成模型聚合到一个简单的工作台里。",
     "modelsDescription": "MUSEBOX AI 首批计划聚合的图片与视频模型，服务商与状态如实标注。",
     "modelsTitle": "模型",
-    "title": "MUSEBOX AI — 一个工作台，用遍主流 AI 图片与视频模型"
+    "title": "MUSEBOX AI — 一个工作台，用遍主流 AI 图片与视频模型",
+    "studioTitle": "工作台",
+    "studioDescription": "模拟生成：还没有接任何模型（Phase 4 才接）。界面、参数和流程是真的，输出是占位图。"
   },
   "ModelNotes": {
     "flux-1-pro": "文生图，最高 2K",
@@ -93,5 +95,26 @@
     "planned": "规划中",
     "showing": "显示 {visible} / {total}",
     "title": "模型"
+  },
+  "Studio": {
+    "title": "工作台",
+    "eyebrow": "图片工作台 — 模拟生成",
+    "headline": "图片工作台",
+    "mockNote": "模拟生成：还没有接任何模型（Phase 4 才接）。界面、参数和流程是真的，输出是占位图。",
+    "model": "模型",
+    "prompt": "提示词",
+    "promptPlaceholder": "描述你想要的画面…",
+    "aspect": "宽高比",
+    "outputs": "生成张数",
+    "seed": "种子",
+    "seedRandom": "随机",
+    "generate": "生成",
+    "generating": "生成中…",
+    "emptyTitle": "还没有输出",
+    "emptyBody": "写好提示词，点生成。模拟结果会连同参数一起出现在这里。",
+    "history": "历史记录",
+    "historyEmpty": "本次会话还没有生成过。",
+    "planned": "计划中",
+    "mockBadge": "模拟"
   }
 }

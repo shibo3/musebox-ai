@@ -4,7 +4,7 @@ Updated: 2026-12-19
 
 ## Current phase
 
-Phase 0 → Phase 1 (foundation)
+Phase 2 (studio UI, mock generation) — Phase 1 done except Vercel preview
 
 ## Decisions
 
@@ -26,13 +26,11 @@ Phase 0 → Phase 1 (foundation)
 - [x] Models page (`/models`, static catalogue cards from `src/data/models.ts`, shareable `?kind=image|video` filter, planned status shown as-is; header/footer/homepage links point to it), lint + build pass
 - [x] zh-CN / en i18n routing (next-intl 4.17.4, `localePrefix: "as-needed"`: English unprefixed (`/`, `/models`) + `/zh-CN/...` (owner decision 2026-12-19), proxy redirects unprefixed paths by cookie/Accept-Language, header language switcher keeps current page, homepage + models + header/footer fully translated via `src/messages/{en,zh-CN}.json`, model notes moved to messages), lint + build pass, runtime smoke-tested
 
-## Next (Phase 1)
+## Next
 
 - [ ] Deploy preview on Vercel (needs owner's one-time Vercel authorization)
-
-## Later
-
-- Phase 2: Image/Video studio UI with mock generation
+- [x] Phase 2 start: image studio page (`/studio`, model picker, prompt, aspect/outputs/seed, mock generation with labelled placeholders, session history), lint + build pass
+- [ ] Phase 2: video studio UI with mock generation
 - Phase 3: Supabase auth + database
 - Phase 4: First real image model via provider adapter
 - Phase 5: Credits ledger, orders, payments (merchant-of-record for overseas)
