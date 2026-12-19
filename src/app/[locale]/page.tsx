@@ -12,24 +12,24 @@ import { Link } from "@/i18n/navigation";
 
 const directions: Record<string, Direction[]> = {
   en: [
-    { title: "Product photography", kind: "image", prompt: "A ceramic teapot on a linen cloth, window light from the left, shot on medium format film", tone: 32 },
-    { title: "Portrait close-up", kind: "image", prompt: "Close-up portrait by a window at dusk, soft directional light, shallow depth of field, natural skin texture", tone: 24 },
-    { title: "Cinematic street scene", kind: "video", prompt: "Slow dolly through a rainy neon street at night, reflections on wet pavement, cinematic grade", tone: 20 },
-    { title: "Travel vlog clip", kind: "video", prompt: "Handheld selfie vlog walking through a morning market, natural light, lively background", tone: 42 },
-    { title: "Poster design", kind: "image", prompt: "Minimal exhibition poster, bold typography, one orange shape on off-white, lots of negative space", tone: 58 },
-    { title: "Interior render", kind: "image", prompt: "Scandinavian living room, oak and linen, morning sun through sheer curtains, architectural photo", tone: 48 },
-    { title: "Retro film look", kind: "video", prompt: "1980s home video of a coastal road trip, grain, faded colors", tone: 36 },
-    { title: "Food close-up", kind: "image", prompt: "Overhead shot of hand-pulled noodles in chili oil, steam rising, dark wooden table", tone: 28 },
+    { title: "Fashion close-up", kind: "image", prompt: "A ceramic teapot on a linen cloth, window light from the left, shot on medium format film", tone: 32 },
+    { title: "Selfie vlog", kind: "image", prompt: "Close-up portrait by a window at dusk, soft directional light, shallow depth of field, natural skin texture", tone: 24 },
+    { title: "Cinematic story", kind: "video", prompt: "Slow dolly through a rainy neon street at night, reflections on wet pavement, cinematic grade", tone: 20 },
+    { title: "Boyfriend POV", kind: "video", prompt: "Handheld selfie vlog walking through a morning market, natural light, lively background", tone: 42 },
+    { title: "Transitions & outfit change", kind: "image", prompt: "Minimal exhibition poster, bold typography, one orange shape on off-white, lots of negative space", tone: 58 },
+    { title: "Documentary & landscapes", kind: "image", prompt: "Scandinavian living room, oak and linen, morning sun through sheer curtains, architectural photo", tone: 48 },
+    { title: "80s & 90s retro", kind: "video", prompt: "1980s home video of a coastal road trip, grain, faded colors", tone: 36 },
+    { title: "Oriental aesthetics", kind: "image", prompt: "Overhead shot of hand-pulled noodles in chili oil, steam rising, dark wooden table", tone: 28 },
   ],
   "zh-CN": [
-    { title: "产品摄影", kind: "image", prompt: "亚麻布上的陶瓷茶壶，左侧窗光，中画幅胶片质感", tone: 32 },
-    { title: "人像特写", kind: "image", prompt: "黄昏窗边的人像特写，柔和的侧光，浅景深，自然的皮肤质感", tone: 24 },
-    { title: "电影感街景", kind: "video", prompt: "雨夜霓虹街道缓慢推镜，湿地面反光，电影调色", tone: 20 },
-    { title: "旅行 vlog 片段", kind: "video", prompt: "手持自拍 vlog 穿过清晨市集，自然光，背景热闹", tone: 42 },
-    { title: "海报设计", kind: "image", prompt: "极简展览海报，粗体排版，米白底上一块橙色图形，大量留白", tone: 58 },
-    { title: "室内效果图", kind: "image", prompt: "北欧风客厅，橡木与亚麻，清晨阳光透过纱帘，建筑摄影", tone: 48 },
-    { title: "复古胶片感", kind: "video", prompt: "80 年代家庭录像风格的海边公路旅行，颗粒感，褪色色彩", tone: 36 },
-    { title: "美食特写", kind: "image", prompt: "俯拍红油手擀面，热气升腾，深色木桌", tone: 28 },
+    { title: "时尚特写", kind: "image", prompt: "亚麻布上的陶瓷茶壶，左侧窗光，中画幅胶片质感", tone: 32 },
+    { title: "自拍 vlog", kind: "image", prompt: "黄昏窗边的人像特写，柔和的侧光，浅景深，自然的皮肤质感", tone: 24 },
+    { title: "电影剧情", kind: "video", prompt: "雨夜霓虹街道缓慢推镜，湿地面反光，电影调色", tone: 20 },
+    { title: "男友视角", kind: "video", prompt: "手持自拍 vlog 穿过清晨市集，自然光，背景热闹", tone: 42 },
+    { title: "转场换装", kind: "image", prompt: "极简展览海报，粗体排版，米白底上一块橙色图形，大量留白", tone: 58 },
+    { title: "纪录片与风景", kind: "image", prompt: "北欧风客厅，橡木与亚麻，清晨阳光透过纱帘，建筑摄影", tone: 48 },
+    { title: "80/90 年代复古", kind: "video", prompt: "80 年代家庭录像风格的海边公路旅行，颗粒感，褪色色彩", tone: 36 },
+    { title: "国风美学", kind: "image", prompt: "俯拍红油手擀面，热气升腾，深色木桌", tone: 28 },
   ],
 };
 
@@ -71,9 +71,11 @@ export default async function HomePage({
         <h2 className="mt-2 text-2xl font-semibold tracking-tight">
           {t("overviewHeadline")}
         </h2>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-          {t("overviewBody")}
-        </p>
+        <div className="mt-3 max-w-2xl space-y-3 text-[15px] leading-relaxed text-muted-foreground">
+          <p>{t("overviewBody")}</p>
+          <p>{t("overviewBody2")}</p>
+          <p>{t("overviewBody3")}</p>
+        </div>
       </section>
 
       <section className="container-page pb-20">

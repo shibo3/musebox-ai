@@ -1,10 +1,12 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 const packs = [
-  { key: "packStarter", price: "$5", credits: 250, popular: false },
-  { key: "packCreator", price: "$15", credits: 900, popular: true },
-  { key: "packStudio", price: "$40", credits: 2800, popular: false },
+  { price: 10, credits: 500, best: false },
+  { price: 30, credits: 1600, best: false },
+  { price: 50, credits: 3000, best: true },
+  { price: 100, credits: 6000, best: false },
 ] as const;
 
 export default async function PricingPage({
@@ -15,54 +17,67 @@ export default async function PricingPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Pages");
+  const trust = [t("trust1"), t("trust2"), t("trust3"), t("trust4")];
 
   return (
     <section className="container-page py-12 sm:py-16">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+      <p className="font-mono text-[11px] tracking-widest text-muted-foreground uppercase">
         {t("pricingHeadline")}
+      </p>
+      <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+        {t("pricingSub")}
       </h1>
       <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
         {t("pricingIntro")}
       </p>
 
-      <div className="mt-10 grid gap-4 md:grid-cols-3">
+      <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-2">
+        {trust.map((item) => (
+          <li key={item} className="flex items-center gap-2 text-sm">
+            <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+            {item}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {packs.map((pack) => (
           <div
-            key={pack.key}
+            key={pack.price}
             className={cn(
-              "rounded-2xl border bg-surface p-6",
-              pack.popular ? "border-foreground" : "border-border",
+              "relative rounded-2xl border bg-surface p-6",
+              pack.best ? "border-foreground" : "border-border",
             )}
           >
-            <div className="flex items-center justify-between">
-              <h2 className="font-medium">{t(pack.key)}</h2>
-              {pack.popular && (
-                <span className="rounded border border-border px-1.5 py-0.5 font-mono text-[10px] tracking-widest uppercase">
-                  {t("mostPopular")}
-                </span>
-              )}
-            </div>
-            <p className="mt-4 text-4xl font-semibold tracking-tight">
-              {pack.price}
+            {pack.best && (
+              <span className="absolute -top-2.5 right-4 rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] tracking-widest uppercase">
+                {t("bestValue")}
+              </span>
+            )}
+            <p className="text-4xl font-semibold tracking-tight">
+              ${pack.price}
             </p>
-            <p className="mt-1 font-mono text-sm text-muted-foreground">
+            <p className="mt-1 font-mono text-sm">
               {pack.credits.toLocaleString()} {t("credits")}
             </p>
+            <p className="font-mono text-xs text-muted-foreground">
+              ${(pack.price / pack.credits).toFixed(3)} {t("perCredit")}
+            </p>
             <ul className="mt-5 space-y-1.5 text-sm text-muted-foreground">
-              <li>
-                ≈ {pack.credits} {t("perImage")} (1K)
-              </li>
-              <li>
-                ≈ {Math.floor(pack.credits / 10)} {t("perVideo")} (720p)
-              </li>
+              <li>{t("upToImages", { n: Math.floor(pack.credits / 2) })}</li>
+              <li>{t("upToVideos", { n: Math.floor(pack.credits / 15) })}</li>
+              <li>{t("noSubscription")}</li>
+              <li>{t("neverExpire")}</li>
             </ul>
-            <button
-              type="button"
-              disabled
-              className="mt-6 h-10 w-full cursor-not-allowed rounded-md bg-primary text-sm font-medium text-primary-foreground opacity-50"
+            <Link
+              href="/login"
+              className="mt-6 flex h-10 items-center justify-center rounded-md bg-primary text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
             >
+              {t("loginToBuy")}
+            </Link>
+            <p className="mt-3 text-center font-mono text-[11px] text-muted-foreground">
               {t("notYet")}
-            </button>
+            </p>
           </div>
         ))}
       </div>

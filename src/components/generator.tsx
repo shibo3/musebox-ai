@@ -37,14 +37,22 @@ export interface Direction {
   tone: number;
 }
 
-export function Generator({ directions }: { directions: Direction[] }) {
+export function Generator({
+  directions,
+  initialKind = "image",
+}: {
+  directions: Direction[];
+  initialKind?: Kind;
+}) {
   const t = useTranslations("Generator");
-  const [kind, setKind] = useState<Kind>("image");
+  const [kind, setKind] = useState<Kind>(initialKind);
   const models = catalogueModels.filter((m) => m.kind === kind);
   const [model, setModel] = useState(models[0].slug);
   const [prompt, setPrompt] = useState("");
   const [aspect, setAspect] = useState<string>("auto");
-  const [resolution, setResolution] = useState<string>("1K");
+  const [resolution, setResolution] = useState<string>(
+    initialKind === "image" ? "1K" : "720p",
+  );
   const [duration, setDuration] = useState<number>(10);
   const [refs, setRefs] = useState<string[]>([]);
   const [generating, setGenerating] = useState(false);
@@ -180,6 +188,12 @@ export function Generator({ directions }: { directions: Direction[] }) {
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault();
+                addRefs(e.dataTransfer.files);
+              }}
+              onPaste={(e) => addRefs(e.clipboardData.files)}
               className="mt-2 flex min-h-24 w-full flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border px-4 py-4 text-center transition-colors hover:bg-muted"
             >
               {refs.length === 0 ? (
@@ -189,6 +203,9 @@ export function Generator({ directions }: { directions: Direction[] }) {
                   </span>
                   <span className="text-xs text-muted-foreground">
                     {t("referenceFormats")}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {t("referenceDrag")}
                   </span>
                 </>
               ) : (
@@ -282,7 +299,7 @@ export function Generator({ directions }: { directions: Direction[] }) {
             {generating ? t("generating") : t("generate")}
           </button>
           <span className="font-mono text-xs text-muted-foreground">
-            {t("creditsCost", { credits })}
+            {t("creditsUsd", { credits, usd: (credits * 0.018).toFixed(3) })}
           </span>
           <span className="flex items-center gap-2 text-xs text-muted-foreground">
             <span aria-hidden className="size-1.5 rounded-full bg-accent" />
@@ -356,6 +373,7 @@ export function Generator({ directions }: { directions: Direction[] }) {
       </div>
 
       {/* Gallery directions */}
+      {directions.length > 0 && (
       <div className="mt-16">
         <p className={labelClass}>{t("galleryEyebrow")}</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight">
@@ -393,6 +411,7 @@ export function Generator({ directions }: { directions: Direction[] }) {
           ))}
         </div>
       </div>
+      )}
     </div>
   );
 }

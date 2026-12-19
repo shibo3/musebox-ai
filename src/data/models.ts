@@ -13,6 +13,8 @@ export interface CatalogueModel {
   kind: "image" | "video";
   /** Capability line lives in src/messages/*.json (ModelNotes.<slug>). */
   status: "planned";
+  /** Planned credit price shown in the catalogue. */
+  credits: string;
 }
 
 export const catalogueModels: CatalogueModel[] = [
@@ -22,6 +24,7 @@ export const catalogueModels: CatalogueModel[] = [
     provider: "Black Forest Labs",
     kind: "image",
     status: "planned",
+    credits: "2",
   },
   {
     slug: "imagen-4",
@@ -29,6 +32,7 @@ export const catalogueModels: CatalogueModel[] = [
     provider: "Google",
     kind: "image",
     status: "planned",
+    credits: "2",
   },
   {
     slug: "gpt-image",
@@ -36,6 +40,7 @@ export const catalogueModels: CatalogueModel[] = [
     provider: "OpenAI",
     kind: "image",
     status: "planned",
+    credits: "3",
   },
   {
     slug: "seedream",
@@ -43,6 +48,7 @@ export const catalogueModels: CatalogueModel[] = [
     provider: "ByteDance",
     kind: "image",
     status: "planned",
+    credits: "1",
   },
   {
     slug: "veo-3",
@@ -50,6 +56,7 @@ export const catalogueModels: CatalogueModel[] = [
     provider: "Google",
     kind: "video",
     status: "planned",
+    credits: "15",
   },
   {
     slug: "kling-2",
@@ -57,6 +64,7 @@ export const catalogueModels: CatalogueModel[] = [
     provider: "Kuaishou",
     kind: "video",
     status: "planned",
+    credits: "10",
   },
   {
     slug: "runway-gen-4",
@@ -64,6 +72,7 @@ export const catalogueModels: CatalogueModel[] = [
     provider: "Runway",
     kind: "video",
     status: "planned",
+    credits: "12",
   },
   {
     slug: "seedance",
@@ -71,5 +80,6 @@ export const catalogueModels: CatalogueModel[] = [
     provider: "ByteDance",
     kind: "video",
     status: "planned",
+    credits: "8",
   },
 ];
