@@ -1,15 +1,10 @@
 "use client";
 
-import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { Link, usePathname } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
-
-const navItems = [
-  { label: "Models", href: "/models" },
-  { label: "Image", href: "/models?kind=image" },
-  { label: "Video", href: "/models?kind=video" },
-  { label: "How it works", href: "/#how" },
-];
 
 /** Square mark: a box, drawn with borders instead of an icon font. */
 export function LogoMark({ className }: { className?: string }) {
@@ -26,8 +21,49 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
+const localeLabels: Record<string, string> = {
+  en: "EN",
+  "zh-CN": "中文",
+};
+
+/** Switches locale while staying on the current page. */
+function LanguageSwitcher() {
+  const t = useTranslations("Header");
+  const locale = useLocale();
+  const pathname = usePathname();
+
+  return (
+    <nav aria-label={t("language")} className="flex items-center gap-1">
+      {routing.locales.map((option) => (
+        <Link
+          key={option}
+          href={pathname}
+          locale={option}
+          aria-current={option === locale ? "true" : undefined}
+          className={cn(
+            "rounded px-1.5 py-1 font-mono text-xs transition-colors",
+            option === locale
+              ? "text-foreground underline decoration-accent underline-offset-4"
+              : "text-muted-foreground hover:text-foreground",
+          )}
+        >
+          {localeLabels[option]}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
 export function SiteHeader() {
+  const t = useTranslations("Header");
   const [open, setOpen] = useState(false);
+
+  const navItems = [
+    { label: t("models"), href: "/models" },
+    { label: t("image"), href: "/models?kind=image" },
+    { label: t("video"), href: "/models?kind=video" },
+    { label: t("howItWorks"), href: "/#how" },
+  ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
@@ -43,10 +79,10 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
+        <nav aria-label={t("primaryNav")} className="hidden items-center gap-6 md:flex">
           {navItems.map((item) => (
             <Link
-              key={item.label}
+              key={item.href}
               href={item.href}
               className="text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
@@ -56,6 +92,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
+          <LanguageSwitcher />
           <a
             href="https://github.com/shibo3/musebox-ai"
             target="_blank"
@@ -66,15 +103,15 @@ export function SiteHeader() {
           </a>
           <span
             aria-disabled
-            title="Accounts open in a later phase"
-            className="inline-flex h-8 cursor-not-allowed items-center rounded-md bg-primary px-3.5 text-sm font-medium text-primary-foreground opacity-60"
+            title={t("startCreatingTitle")}
+            className="hidden h-8 cursor-not-allowed items-center rounded-md bg-primary px-3.5 text-sm font-medium text-primary-foreground opacity-60 sm:inline-flex"
           >
-            Start creating
+            {t("startCreating")}
           </span>
           <button
             type="button"
             aria-expanded={open}
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? t("closeMenu") : t("openMenu")}
             onClick={() => setOpen((value) => !value)}
             className="inline-flex size-8 items-center justify-center rounded-md hover:bg-muted md:hidden"
           >
@@ -97,14 +134,11 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <nav
-          aria-label="Mobile"
-          className="border-t border-border md:hidden"
-        >
+        <nav aria-label={t("mobileNav")} className="border-t border-border md:hidden">
           <div className="container-page flex flex-col py-2">
             {navItems.map((item) => (
               <Link
-                key={item.label}
+                key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className="py-2.5 text-[15px]"

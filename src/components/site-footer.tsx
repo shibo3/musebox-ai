@@ -1,43 +1,46 @@
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { LogoMark } from "@/components/site-header";
-
-const columns: Array<{
-  heading: string;
-  links: Array<{ label: string; href: string; external?: boolean }>;
-}> = [
-  {
-    heading: "Product",
-    links: [
-      { label: "Models", href: "/models" },
-      { label: "Studio", href: "/#studio" },
-      { label: "How it works", href: "/#how" },
-    ],
-  },
-  {
-    heading: "Catalogue",
-    links: [
-      { label: "Image models", href: "/models?kind=image" },
-      { label: "Video models", href: "/models?kind=video" },
-    ],
-  },
-  {
-    heading: "Project",
-    links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/shibo3/musebox-ai",
-        external: true,
-      },
-      {
-        label: "Roadmap",
-        href: "https://github.com/shibo3/musebox-ai/blob/main/docs/TASKS.md",
-        external: true,
-      },
-    ],
-  },
-];
+import { Link } from "@/i18n/navigation";
 
 export function SiteFooter() {
+  const t = useTranslations("Footer");
+
+  const columns: Array<{
+    heading: string;
+    links: Array<{ label: string; href: string; external?: boolean }>;
+  }> = [
+    {
+      heading: t("product"),
+      links: [
+        { label: t("models"), href: "/models" },
+        { label: t("studio"), href: "/#studio" },
+        { label: t("howItWorks"), href: "/#how" },
+      ],
+    },
+    {
+      heading: t("catalogue"),
+      links: [
+        { label: t("imageModels"), href: "/models?kind=image" },
+        { label: t("videoModels"), href: "/models?kind=video" },
+      ],
+    },
+    {
+      heading: t("project"),
+      links: [
+        {
+          label: "GitHub",
+          href: "https://github.com/shibo3/musebox-ai",
+          external: true,
+        },
+        {
+          label: t("roadmap"),
+          href: "https://github.com/shibo3/musebox-ai/blob/main/docs/TASKS.md",
+          external: true,
+        },
+      ],
+    },
+  ];
+
   return (
     <footer className="border-t border-border">
       <div className="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
@@ -50,12 +53,11 @@ export function SiteFooter() {
             </span>
           </p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            Image and video models from different providers, in one
-            workspace with one balance. Built in the open.
+            {t("tagline")}
           </p>
           <p className="mt-4 flex items-center gap-2 font-mono text-xs text-muted-foreground">
             <span aria-hidden className="size-1.5 rounded-full bg-accent" />
-            In development — nothing is live yet
+            {t("status")}
           </p>
         </div>
 
@@ -94,8 +96,8 @@ export function SiteFooter() {
       <div className="border-t border-border">
         <div className="container-page flex flex-wrap items-center gap-x-6 gap-y-2 py-5 font-mono text-xs text-muted-foreground">
           <span>© 2026 MUSEBOX AI</span>
-          <span>Model names belong to their providers.</span>
-          <span className="ml-auto">EN / 中文 — i18n in progress</span>
+          <span>{t("rights")}</span>
+          <span className="ml-auto">EN / 中文</span>
         </div>
       </div>
     </footer>

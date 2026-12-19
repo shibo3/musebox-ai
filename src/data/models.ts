@@ -11,8 +11,7 @@ export interface CatalogueModel {
   name: string;
   provider: string;
   kind: "image" | "video";
-  /** One concrete capability line, no marketing adjectives. */
-  note: string;
+  /** Capability line lives in src/messages/*.json (ModelNotes.<slug>). */
   status: "planned";
 }
 
@@ -22,7 +21,6 @@ export const catalogueModels: CatalogueModel[] = [
     name: "FLUX.1 Pro",
     provider: "Black Forest Labs",
     kind: "image",
-    note: "Text to image, up to 2K",
     status: "planned",
   },
   {
@@ -30,7 +28,6 @@ export const catalogueModels: CatalogueModel[] = [
     name: "Imagen 4",
     provider: "Google",
     kind: "image",
-    note: "Text to image, strong typography",
     status: "planned",
   },
   {
@@ -38,7 +35,6 @@ export const catalogueModels: CatalogueModel[] = [
     name: "GPT Image",
     provider: "OpenAI",
     kind: "image",
-    note: "Generate and edit in one model",
     status: "planned",
   },
   {
@@ -46,7 +42,6 @@ export const catalogueModels: CatalogueModel[] = [
     name: "Seedream",
     provider: "ByteDance",
     kind: "image",
-    note: "Text to image, fast drafts",
     status: "planned",
   },
   {
@@ -54,7 +49,6 @@ export const catalogueModels: CatalogueModel[] = [
     name: "Veo 3",
     provider: "Google",
     kind: "video",
-    note: "Text to video with native audio",
     status: "planned",
   },
   {
@@ -62,7 +56,6 @@ export const catalogueModels: CatalogueModel[] = [
     name: "Kling 2",
     provider: "Kuaishou",
     kind: "video",
-    note: "Image to video, camera control",
     status: "planned",
   },
   {
@@ -70,7 +63,6 @@ export const catalogueModels: CatalogueModel[] = [
     name: "Gen-4",
     provider: "Runway",
     kind: "video",
-    note: "Image to video, character consistency",
     status: "planned",
   },
   {
@@ -78,7 +70,6 @@ export const catalogueModels: CatalogueModel[] = [
     name: "Seedance",
     provider: "ByteDance",
     kind: "video",
-    note: "Multi-shot text to video",
     status: "planned",
   },
 ];
