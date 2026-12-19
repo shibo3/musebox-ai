@@ -38,7 +38,7 @@ export async function generateMetadata({
     description: t("description"),
     alternates: {
       languages: {
-        en: "/en",
+        en: "/",
         "zh-CN": "/zh-CN",
       },
     },

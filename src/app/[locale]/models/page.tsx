@@ -26,7 +26,7 @@ export async function generateMetadata({
     title: t("modelsTitle"),
     description: t("modelsDescription"),
     alternates: {
-      languages: { en: "/en/models", "zh-CN": "/zh-CN/models" },
+      languages: { en: "/models", "zh-CN": "/zh-CN/models" },
     },
   };
 }

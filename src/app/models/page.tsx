@@ -14,8 +14,8 @@ async function LegacyRedirect({
   const kind = (await searchParams).kind;
   redirect(
     kind === "image" || kind === "video"
-      ? `/en/models?kind=${kind}`
-      : "/en/models",
+      ? `/models?kind=${kind}`
+      : "/models",
   );
 }
 

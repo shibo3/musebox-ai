@@ -24,7 +24,7 @@ Phase 0 → Phase 1 (foundation)
 - [x] Global navbar + footer (sticky header, mobile menu, footer columns, honest "in development" status)
 - [x] Homepage (statement hero, static studio preview panel, model index table from `src/data/models.ts` with planned status, how-it-works), lint + build pass
 - [x] Models page (`/models`, static catalogue cards from `src/data/models.ts`, shareable `?kind=image|video` filter, planned status shown as-is; header/footer/homepage links point to it), lint + build pass
-- [x] zh-CN / en i18n routing (next-intl 4.17.4, `localePrefix: "always"`: `/en/...` + `/zh-CN/...`, proxy redirects unprefixed paths by cookie/Accept-Language, header language switcher keeps current page, homepage + models + header/footer fully translated via `src/messages/{en,zh-CN}.json`, model notes moved to messages), lint + build pass, runtime smoke-tested
+- [x] zh-CN / en i18n routing (next-intl 4.17.4, `localePrefix: "as-needed"`: English unprefixed (`/`, `/models`) + `/zh-CN/...` (owner decision 2026-12-19), proxy redirects unprefixed paths by cookie/Accept-Language, header language switcher keeps current page, homepage + models + header/footer fully translated via `src/messages/{en,zh-CN}.json`, model notes moved to messages), lint + build pass, runtime smoke-tested
 
 ## Next (Phase 1)
 

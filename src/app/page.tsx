@@ -6,5 +6,5 @@ import { redirect } from "next/navigation";
  * route never renders without a locale layout.
  */
 export default function LegacyHomePage() {
-  redirect("/en");
+  redirect("/");
 }
